@@ -1,0 +1,61 @@
+{
+  "skills": {
+    "near-ai-cloud": {
+      "commit": "8e0c348240dd07d73727766dfdf7ada63e704cac",
+      "computedHash": "54150300619b2fd0922853e81049ef7d289b52848efe68c2e8de6cedbe6ccc05",
+      "skillPath": "skills/near-ai-cloud/SKILL.md",
+      "source": "near/agent-skills",
+      "sourceType": "github"
+    },
+    "near-api-js": {
+      "commit": "8e0c348240dd07d73727766dfdf7ada63e704cac",
+      "computedHash": "d9e964ba9f3829681e9593b88f96d707f618c804c673494706a97610e4f22c6b",
+      "skillPath": "skills/near-api-js/SKILL.md",
+      "source": "near/agent-skills",
+      "sourceType": "github"
+    },
+    "near-cli-rs": {
+      "commit": "8e0c348240dd07d73727766dfdf7ada63e704cac",
+      "computedHash": "b351625429c77410418b5500dd92fa79a208f7e70ed63447b2fc33b457a0edf4",
+      "skillPath": "skills/near-cli-rs/SKILL.md",
+      "source": "near/agent-skills",
+      "sourceType": "github"
+    },
+    "near-contract-audit": {
+      "commit": "8e0c348240dd07d73727766dfdf7ada63e704cac",
+      "computedHash": "d1c04aa6b1dd0dae6404f2781fc2e38bcfd9ef7789dd8e8ef1e59ed2c0c774ec",
+      "skillPath": "skills/near-contract-audit/SKILL.md",
+      "source": "near/agent-skills",
+      "sourceType": "github"
+    },
+    "near-dapp": {
+      "commit": "8e0c348240dd07d73727766dfdf7ada63e704cac",
+      "computedHash": "af44d8e70d9e9c41eaa64a036c9585605454a1a240fc218aef3b902bc0ac5e62",
+      "skillPath": "skills/near-dapp/SKILL.md",
+      "source": "near/agent-skills",
+      "sourceType": "github"
+    },
+    "near-intents": {
+      "commit": "8e0c348240dd07d73727766dfdf7ada63e704cac",
+      "computedHash": "e5e573d9f06cb16fa1c4f4619b432e18953e08aa9134e2ab90d8f8e4cef78070",
+      "skillPath": "skills/near-intents/SKILL.md",
+      "source": "near/agent-skills",
+      "sourceType": "github"
+    },
+    "near-kit": {
+      "commit": "8e0c348240dd07d73727766dfdf7ada63e704cac",
+      "computedHash": "fc6c5ca5b39cbe428ae7b0760c3817e76fb9aee9c7897df036a46bed9bb087f4",
+      "skillPath": "skills/near-kit/SKILL.md",
+      "source": "near/agent-skills",
+      "sourceType": "github"
+    },
+    "near-smart-contracts": {
+      "commit": "8e0c348240dd07d73727766dfdf7ada63e704cac",
+      "computedHash": "1e97b802dfa85cc6bf08ac3a3a71a678f93dcb0db96842c094fc7047e727a20f",
+      "skillPath": "skills/near-smart-contracts/SKILL.md",
+      "source": "near/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
