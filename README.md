@@ -1,32 +1,12 @@
-# React + TypeScript + Vite
+# NearDust 🧹✨
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**NearDust** is an open-source multi-chain dust sweeper Mini App built for **NEAR Protocol** and **HOT Wallet**. It scans your connected wallets for small, fragmented token balances ("dust") across supported networks and consolidates them into a single stablecoin (`USDC`) on NEAR via **NEAR Intents**.
 
-Currently, two official plugins are available:
+## Key Features
+- **Cross-Chain Dust Aggregation:** Sweep small balances from NEAR, Base, Arbitrum, Solana, and TON into `USDC` on NEAR.
+- **Powered by NEAR Intents:** Leverages competitive solver quotes and chain abstraction for seamless settlement without manual bridging.
+- **Smart Viability Filtering:** Automatically filters out spam tokens and dust amounts below network/solver fee thresholds.
+- **Native Wallet Experience:** Built with `@hot-wallet/sdk` for one-tap connection and signing inside HOT Wallet.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## License
+MIT
