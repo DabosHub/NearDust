@@ -174,7 +174,7 @@ try {
     request.messages[0].address === jetton.holderAddress &&
       request.messages[0].amount === '100000000' &&
       parsed.loadUint(32) === 0xf8a7ea5 &&
-      parsed.loadUint(64) === 0n &&
+      parsed.loadUintBig(64) === 0n &&
       parsed.loadCoins() === 1000000n,
   )
   check('TON native deposit targets the deposit address with the quoted amount', buildTonDepositRequest({ contractAddress: null }, tonDeposit, 'x').messages[0].amount === '1000000')

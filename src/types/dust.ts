@@ -198,22 +198,25 @@ export function isRetryable(assessment: TokenAssessment): boolean {
 }
 
 /** Lifecycle of one token inside a sweep run. */
-export type SweepStep = 'pending' | 'quoting' | 'awaiting_signature' | 'settling' | 'done' | 'failed'
+export type SweepStep = 'pending' | 'quoting' | 'awaiting_confirmation' | 'awaiting_signature' | 'settling' | 'done' | 'failed'
 
 export interface ExplorerLink {
   label: string
   url: string
 }
 
-export interface SweepItem {
+export interface SweepProgressItem {
   tokenId: string
   step: SweepStep
+  quote: DustQuote | null
   /** Output actually received, filled on `done`. */
   usdc: string | null
   txHash: string | null
   error: string | null
   explorerLinks: ExplorerLink[]
 }
+
+export type SweepItem = SweepProgressItem
 
 export type ScanStatus = 'idle' | 'scanning' | 'ready' | 'error'
 

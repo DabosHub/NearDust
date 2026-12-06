@@ -222,12 +222,23 @@ function compileMessage(payer: string, instructions: Instruction[], blockhash: s
     for (const key of instruction.keys) register(key.pubkey, key.signer, key.writable)
   }
 
-  // Account order the runtime expects, matching `@solana/web3.js`: writable signers, read-only signers,
-  // writable accounts, read-only accounts. Each group keeps its first-use order.
+  // Legacy message keys sort by signer/writable privilege, then base58 key.
   const rank = (meta: AccountMeta) => (meta.signer ? (meta.writable ? 0 : 1) : meta.writable ? 2 : 3)
   const ordered = metas
     .map((meta, position) => ({ meta, position }))
-    .sort((a, b) => rank(a.meta) - rank(b.meta) || a.position - b.position)
+    .sort(
+      (a, b) =>
+        rank(a.meta) - rank(b.meta) ||
+        a.meta.pubkey.localeCompare(b.meta.pubkey, 'en', {
+          localeMatcher: 'best fit',
+          usage: 'sort',
+          sensitivity: 'variant',
+          ignorePunctuation: false,
+          numeric: false,
+          caseFirst: 'lower',
+        }) ||
+        a.position - b.position,
+    )
     .map((entry) => entry.meta)
   const positionOf = new Map(ordered.map((meta, position) => [meta.pubkey, position]))
   const signers = ordered.filter((meta) => meta.signer).length
