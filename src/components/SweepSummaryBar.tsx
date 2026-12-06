@@ -1,5 +1,6 @@
-import { ArrowRight, LoaderCircle } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { formatUsd } from '../lib/format'
+import { NearDustLogo } from './NearDustLogo'
 
 interface SweepSummaryBarProps {
   count: number
@@ -26,7 +27,7 @@ export function SweepSummaryBar({
         <small>~{formatUsd(estimatedUsdc, true)} USDC after fees</small>
       </div>
       <button className="button button-primary sweep-button" type="button" disabled={disabled || busy} onClick={onSweep}>
-        {busy ? <LoaderCircle size={17} className="spin" /> : <ArrowRight size={17} />}
+        {busy ? <NearDustLogo size={20} animated /> : <ArrowRight size={17} />}
         {busy ? 'Sweep in progress' : 'Sweep to NEAR'}
       </button>
     </div>

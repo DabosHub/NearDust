@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowDownToLine, ArrowUpRight, Check, ChevronDown, CircleAlert, ExternalLink, LoaderCircle, RefreshCw, ShieldCheck, Wallet, X } from 'lucide-react'
+import { ArrowUpRight, Check, ChevronDown, CircleAlert, ExternalLink, RefreshCw, ShieldCheck, Wallet, X } from 'lucide-react'
 import { config } from './config'
 import { DustCard, DustCardSkeleton } from './components/DustCard'
+import { NearDustLogo } from './components/NearDustLogo'
 import { SweepSummaryBar } from './components/SweepSummaryBar'
 import { formatAmount, formatUnits, truncateAddress } from './lib/format'
 import {
@@ -307,7 +308,7 @@ function App() {
     <main className="app-shell">
       <header className="topbar">
         <a className="brand" href="/" aria-label="NearDust home">
-          <span className="brand-mark"><ArrowDownToLine size={19} strokeWidth={2.5} /></span>
+          <NearDustLogo size={32} className="brand-mark" />
           <span>near<span className="brand-accent">dust</span></span>
         </a>
         <div className="topbar-actions">
@@ -322,7 +323,7 @@ function App() {
                 disabled={scanBusy || sweepBusy}
                 onClick={() => void scanWallet(session, true)}
               >
-                <RefreshCw size={17} className={scanBusy ? 'spin' : ''} />
+                {scanBusy ? <NearDustLogo size={19} animated /> : <RefreshCw size={17} />}
               </button>
             </>
           ) : (
@@ -332,12 +333,13 @@ function App() {
       </header>
 
       <section className="hero-section">
+        <NearDustLogo size={46} className="hero-logo" />
         <div className="eyebrow"><span className="eyebrow-line" />MULTI-CHAIN DUST SWEEPER</div>
         <h1>Small balances.<br /><span>One home.</span></h1>
         <p>Find leftover tokens across chains and sweep them into USDC on NEAR.</p>
         {!session && (
           <button type="button" className="button button-primary connect-button" onClick={() => void handleConnect()} disabled={connectionBusy || walletInjected === null}>
-            {connectionBusy ? <LoaderCircle size={18} className="spin" /> : <Wallet size={18} />}
+            {connectionBusy ? <NearDustLogo size={21} animated /> : <Wallet size={18} />}
             {connectionBusy ? connectionStep || 'Connecting wallet…' : walletInjected ? 'Connect HOT Wallet' : 'Open in HOT Wallet'}
           </button>
         )}
@@ -364,7 +366,11 @@ function App() {
                 <div className="section-kicker">YOUR PORTFOLIO</div>
                 <h2>{scanBusy ? 'Finding your dust' : scanResult ? 'Scanned balances' : 'Wallet connected'}</h2>
               </div>
-              {scanResult && <span className="scan-time">{scannedCount} of 5 chains scanned</span>}
+              {scanBusy ? (
+                <span className="scan-time scan-indicator"><NearDustLogo size={23} animated />Scanning linked chains</span>
+              ) : scanResult ? (
+                <span className="scan-time">{scannedCount} of 5 chains scanned</span>
+              ) : null}
             </div>
 
             <div className="chain-strip" aria-label="Chain scan status">
@@ -402,7 +408,7 @@ function App() {
               </div>
             ) : scanBusy ? null : scanResult && scanResult.tokens.length === 0 && scanResult.chains.some((chain) => chain.status === 'done') ? (
               <div className="empty-state">
-                <div className="empty-icon"><ShieldCheck size={25} /></div>
+                <div className="empty-icon"><NearDustLogo size={32} /></div>
                 <h3>Nothing dusty here</h3>
                 <p>No token balances were found on the linked and available networks.</p>
                 <button className="button button-secondary" type="button" disabled={scanBusy} onClick={() => void scanWallet(session, true)}>
@@ -411,7 +417,7 @@ function App() {
               </div>
             ) : scanResult ? (
               <div className="empty-state compact-empty">
-                <div className="empty-icon"><CircleAlert size={23} /></div>
+                <div className="empty-icon"><NearDustLogo size={30} /></div>
                 <h3>No balances could be scanned</h3>
                 <p>Check the chain status above and try again. API keys are optional, but enable additional networks.</p>
                 <button className="button button-secondary" type="button" disabled={scanBusy} onClick={() => void scanWallet(session, true)}>
@@ -420,7 +426,7 @@ function App() {
               </div>
             ) : (
               <div className="empty-state compact-empty">
-                <div className="empty-icon"><Wallet size={23} /></div>
+                <div className="empty-icon"><NearDustLogo size={30} /></div>
                 <h3>Wallet connected</h3>
                 <p>Waiting for the first balance scan.</p>
               </div>
@@ -485,7 +491,7 @@ function App() {
                 return (
                   <div className="progress-item" key={item.tokenId}>
                     <span className={`progress-icon progress-${item.step}`}>
-                      {item.step === 'done' ? <Check size={15} /> : item.step === 'failed' ? <CircleAlert size={15} /> : item.step === 'pending' ? <span className="progress-number">·</span> : item.step === 'awaiting_confirmation' ? <ShieldCheck size={15} /> : <LoaderCircle size={15} className="spin" />}
+                      {item.step === 'done' ? <Check size={15} /> : item.step === 'failed' ? <CircleAlert size={15} /> : item.step === 'pending' ? <span className="progress-number">·</span> : item.step === 'awaiting_confirmation' ? <ShieldCheck size={15} /> : <NearDustLogo size={25} animated />}
                     </span>
                     <div className="progress-copy">
                       <strong>{label}</strong>

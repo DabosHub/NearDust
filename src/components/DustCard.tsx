@@ -1,6 +1,7 @@
-import { ArrowDownToLine, CircleHelp, LoaderCircle } from 'lucide-react'
+import { ArrowDownToLine, CircleHelp } from 'lucide-react'
 import { formatAmount, formatUsd, reasonLabel } from '../lib/format'
 import { CHAIN_META, isRetryable, isViable, type TokenAssessment } from '../types/dust'
+import { NearDustLogo } from './NearDustLogo'
 
 interface DustCardProps {
   assessment: TokenAssessment
@@ -51,7 +52,7 @@ export function DustCard({ assessment, checked, disabled = false, onToggle }: Du
       <div className="token-assessment">
         {assessment.quoteState === 'quoting' || assessment.quoteState === 'pending' ? (
           <span className="status-pill status-loading">
-            <LoaderCircle size={13} className="spin" />
+            <NearDustLogo size={18} animated />
             {assessment.quoteState === 'quoting' ? 'Getting quote' : 'Checking'}
           </span>
         ) : viable && assessment.quote ? (

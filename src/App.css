@@ -26,13 +26,8 @@
 }
 
 .brand-mark {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  place-items: center;
   border-radius: 9px;
-  color: var(--background);
-  background: var(--accent);
+  background: rgb(0 236 151 / 8%);
 }
 
 .brand-accent {
@@ -99,6 +94,14 @@
 .hero-section {
   padding: 72px 0 54px;
   text-align: center;
+}
+
+.hero-logo {
+  margin-bottom: 14px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
 }
 
 .eyebrow,
@@ -278,6 +281,13 @@
   padding-bottom: 3px;
   color: var(--text-faint);
   font-size: 11px;
+}
+
+.scan-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
 }
 
 .chain-strip {
@@ -926,14 +936,6 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
-}
-
-.spin {
-  animation: spin 850ms linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
 }
 
 @keyframes shimmer {
